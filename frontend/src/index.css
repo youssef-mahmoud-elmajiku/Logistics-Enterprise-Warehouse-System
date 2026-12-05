@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+/* =============================================
+   ENACTUS HTI — Design System (Exact Match)
+   ============================================= */
+:root {
+  --color-background: #F4F6F8;
+  --color-primary: #FDBA12;
+  --color-primary-dark: #E5A60E;
+  --color-primary-light: #FED255;
+  --color-green: #1E6539;
+  --color-green-hover: #154c2a;
+  --color-navy: #0A1628;
+  --color-orange: #D47035;
+  --color-text: #2C2C2C;
+  --color-muted: #6C727A;
+  --color-border: #E2E6EA;
+  --color-card: #FFFFFF;
+  --font-en: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-ar: 'Cairo', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-ar);
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  direction: rtl;
+}
+
+::selection {
+  background: rgba(253, 186, 18, 0.3);
+  color: #1E6539;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #F4F6F8; }
+::-webkit-scrollbar-thumb { background: #FDBA12; border-radius: 3px; }
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(253,186,18,0.4); }
+  70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(253,186,18,0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(253,186,18,0); }
+}
+
+.animate-fade-in-up { animation: fadeInUp 0.5s ease-out forwards; }
+.animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+.animate-slide-in { animation: slideInRight 0.4s ease-out forwards; }
+.animate-pulse-ring { animation: pulse-ring 2s infinite; }
+
+/* Stagger children */
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 80ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 160ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 240ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 320ms; }
+
+/* Glass Card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 8px 32px rgba(10, 22, 40, 0.08);
+}
