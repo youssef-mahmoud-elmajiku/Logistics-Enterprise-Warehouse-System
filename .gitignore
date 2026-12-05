@@ -83,3 +83,5 @@ storage/
 .env
 .env.local
 .env.production
+includes/config.php
+deploy/includes/config.php
